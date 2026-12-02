@@ -56,7 +56,7 @@ pipeline {
                         git config user.name "Jenkins CI"
                         git add deploy.yaml
                         git commit -m "Updated the deploy yaml | Jenkins Pipeline"
-                        git push https://ashishj987-ctrl11:${GIT_PASSWORD}@://github.com HEAD:main
+                        git push https://ashishj987-ctrl11:${GIT_PASSWORD}@github.com/ashishj987-ctrl11/cicd-end-to-end HEAD:main
                         '''
                     }
                 }
