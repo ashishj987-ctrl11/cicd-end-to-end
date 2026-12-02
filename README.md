@@ -1,36 +1,3 @@
-# django-todo
-A simple todo app built with django
-
-![todo App](https://raw.githubusercontent.com/shreys7/django-todo/develop/staticfiles/todoApp.png)
-### Setup
-To get this repository, run the following command inside your git enabled terminal
-```bash
-$ git clone https://github.com/shreys7/django-todo.git
-```
-You will need django to be installed in you computer to run this app. Head over to https://www.djangoproject.com/download/ for the download guide
-
-Once you have downloaded django, go to the cloned repo directory and run the following command
-
-```bash
-$ python manage.py makemigrations
-```
-
-This will create all the migrations file (database migrations) required to run this App.
-
-Now, to apply this migrations run the following command
-```bash
-$ python manage.py migrate
-```
-
-One last step and then our todo App will be live. We need to create an admin user to run this App. On the terminal, type the following command and provide username, password and email for the admin user
-```bash
-$ python manage.py createsuperuser
-```
-
-That was pretty simple, right? Now let's make the App live. We just need to start the server now and then we can start using our simple todo App. Start the server by following command
-
-```bash
-
 # End-to-End CI/CD Pipeline for a Python Django Application
 
 An automated DevOps CI/CD pipeline built using **GitHub, Jenkins, Docker, Docker Hub, and Kubernetes manifests**. Every code change triggers Jenkins to build a Docker image, tag it dynamically with the build number, push it to Docker Hub, and automatically update the Kubernetes deployment manifest (`deploy/deploy.yaml`) in GitHub for GitOps-based deployment.
@@ -119,10 +86,3 @@ Instead of giving Jenkins direct `kubectl` credentials to the Kubernetes cluster
 ### 7. What troubleshooting steps did you take when `git push` failed inside the Jenkins pipeline?
 **Answer:**  
 First, I ensured Jenkins had a valid GitHub Personal Access Token with `repo` permissions passed via `withCredentials`. Second, because Jenkins runs inside a fresh container workspace, Git rejected commits until I configured `git config user.name` and `git config user.email` in the pipeline step. Finally, I pushed explicitly to `HEAD:main` to avoid detached `HEAD` state issues during Jenkins SCM checkouts.
-
-$ python manage.py runserver
-```
-
-Once the server is hosted, head over to http://127.0.0.1:8000/todos for the App.
-
-Cheers and Happy Coding :)
