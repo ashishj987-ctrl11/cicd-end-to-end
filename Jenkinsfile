@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git credentialsId: '7e9651e3-39f0-4650-afdf-645c247e88de',
-                    url: 'https://github.com',
+                    url: 'https://github.com/ashishj987-ctrl11/cicd-end-to-end',
                     branch: 'main'
             }
         }
@@ -38,7 +38,7 @@ pipeline {
         stage('Checkout K8S manifest SCM') {
             steps {
                 git credentialsId: '7e9651e3-39f0-4650-afdf-645c247e88de',
-                    url: 'https://github.com',
+                    url: 'https://github.com/ashishj987-ctrl11/cicd-end-to-end',
                     branch: 'main'
             }
         }
