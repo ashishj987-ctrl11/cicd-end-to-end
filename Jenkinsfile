@@ -10,8 +10,8 @@ pipeline {
         
         stage('Checkout'){
            steps {
-                git credentialsId: 'f87a34a8-0e09-45e7-b9cf-6dc68feac670', 
-                url: 'https://github.com/iam-veeramalla/cicd-end-to-end',
+                git credentialsId: '7e9651e3-39f0-4650-afdf-645c247e88de', 
+                url: 'https://github.com/ashishj987-ctrl11/cicd-end-to-end',
                 branch: 'main'
            }
         }
@@ -21,7 +21,7 @@ pipeline {
                 script{
                     sh '''
                     echo 'Buid Docker Image'
-                    docker build -t abhishekf5/cicd-e2e:${BUILD_NUMBER} .
+                    docker build -t ashishj987/cicd-e2e:${BUILD_NUMBER} .
                     '''
                 }
             }
@@ -30,9 +30,11 @@ pipeline {
         stage('Push the artifacts'){
            steps{
                 script{
+                    withCredentials([usernamePassword(credentialsId: '0e89d19a-05cb-4132-84e7-03adf073228c', passwordVariable: 'DOCKER_PASS', usernameVariable: 'DOCKER_USER')]) {
                     sh '''
+                    echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
                     echo 'Push to Repo'
-                    docker push abhishekf5/cicd-e2e:${BUILD_NUMBER}
+                    docker push ashishj987/cicd-e2e:${BUILD_NUMBER}
                     '''
                 }
             }
@@ -40,8 +42,8 @@ pipeline {
         
         stage('Checkout K8S manifest SCM'){
             steps {
-                git credentialsId: 'f87a34a8-0e09-45e7-b9cf-6dc68feac670', 
-                url: 'https://github.com/iam-veeramalla/cicd-demo-manifests-repo.git',
+                git credentialsId: '7e9651e3-39f0-4650-afdf-645c247e88de', 
+                url: 'https://github.com/ashishj987-ctrl11/cicd-end-to-end',
                 branch: 'main'
             }
         }
@@ -49,15 +51,16 @@ pipeline {
         stage('Update K8S manifest & push to Repo'){
             steps {
                 script{
-                    withCredentials([usernamePassword(credentialsId: 'f87a34a8-0e09-45e7-b9cf-6dc68feac670', passwordVariable: 'GIT_PASSWORD', usernameVariable: 'GIT_USERNAME')]) {
+                    withCredentials([usernamePassword(credentialsId: '7e9651e3-39f0-4650-afdf-645c247e88de', passwordVariable: 'GIT_PASSWORD', usernameVariable: 'GIT_USERNAME')]) {
                         sh '''
+                        cd deploy
                         cat deploy.yaml
-                        sed -i '' "s/32/${BUILD_NUMBER}/g" deploy.yaml
+                        sed -i "s|image:.*|image: ashishj987/cicd-e2e:${BUILD_NUMBER}|g" deploy.yaml
                         cat deploy.yaml
                         git add deploy.yaml
-                        git commit -m 'Updated the deploy yaml | Jenkins Pipeline'
-                        git remote -v
-                        git push https://github.com/iam-veeramalla/cicd-demo-manifests-repo.git HEAD:main
+                        git commit -m "Updated the deploy yaml | Jenkins Pipeline"
+                        git push https://ashishj987-ctrl11:${GIT_PASSWORD}@github.com/ashishj987-ctrl11/cicd-end-to-end HEAD:main
+
                         '''                        
                     }
                 }
