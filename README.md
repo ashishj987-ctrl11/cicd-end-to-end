@@ -1,3 +1,19 @@
+## Architecture & CI/CD Workflow
+1. **Code Commit:** Developer pushes application updates to GitHub (`main` branch).
+2. **CI Pipeline (Jenkins):**
+   - Spins up an ephemeral Docker agent container via `/var/run/docker.sock`.
+   - Builds the Django Todo Docker image tagged with `$BUILD_NUMBER` and pushes it to Docker Hub.
+   - Updates `deploy/deploy.yaml` with the new image tag and commits back to GitHub using a scoped Personal Access Token.
+3. **CD Pipeline (Argo CD + Kubernetes):**
+   - Argo CD continuously monitors `deploy/` with Auto-Sync and Self-Heal enabled.
+   - Automatically pulls the updated Docker image and rolls out zero-downtime updates to Kubernetes.
+
+<img width="1571" height="956" alt="image" src="https://github.com/user-attachments/assets/b5decf1e-d975-414b-bd47-e989d316f7ed" />
+<img width="1487" height="942" alt="image" src="https://github.com/user-attachments/assets/1b0ae6c7-28c3-4e58-97e1-288173a82cc8" />
+<img width="1892" height="950" alt="image" src="https://github.com/user-attachments/assets/940e1ebc-84ab-42d4-813d-fcc21553a616" />
+<img width="1297" height="617" alt="image" src="https://github.com/user-attachments/assets/1f593e17-ae0c-4108-96e0-72b4b4e043eb" />
+
+
 # End-to-End CI/CD Pipeline for a Python Django Application
 
 An automated DevOps CI/CD pipeline built using **GitHub, Jenkins, Docker, Docker Hub, and Kubernetes manifests**. Every code change triggers Jenkins to build a Docker image, tag it dynamically with the build number, push it to Docker Hub, and automatically update the Kubernetes deployment manifest (`deploy/deploy.yaml`) in GitHub for GitOps-based deployment.
